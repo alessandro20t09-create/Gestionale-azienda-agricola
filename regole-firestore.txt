@@ -1,0 +1,10 @@
+Aggiungi questi due blocchi nelle regole, DENTRO "match /databases/{database}/documents { ... }",
+senza cancellare quelle della vecchia app. Metti le vostre due email.
+
+match /azienda/{d=**} {
+  allow read, write: if request.auth != null && request.auth.token.email in ['EMAIL1', 'EMAIL2'];
+}
+match /utenti/{uid} {
+  allow read, write: if request.auth != null && request.auth.uid == uid
+    && request.auth.token.email in ['EMAIL1', 'EMAIL2'];
+}
